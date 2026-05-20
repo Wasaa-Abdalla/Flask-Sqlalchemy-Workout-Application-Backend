@@ -1,0 +1,61 @@
+Single-database configuration for Flask.
+# 🏋️‍♂️ Flask SQLAlchemy Workout Application Backend
+
+## 📖 Project Description
+This project is a backend API for a workout tracking application built with **Flask**, **SQLAlchemy**, and **Marshmallow**.  
+It allows personal trainers to manage workouts and exercises, track sets/reps/duration, and enforce validations at the database, model, and schema levels.  
+
+The API demonstrates professional backend practices including:
+- Relational models with constraints and validations
+- Marshmallow serialization and input validation
+- RESTful endpoints for workouts and exercises
+- Database migrations and seeding
+
+---
+
+## ⚙️ Installation Instructions
+1. Clone the repository:
+   ```bash
+   git clone <your-repo-url>
+   cd Flask-Sqlalchemy-Workout-Application-Backend/server
+
+## 🔗 API Endpoints
+
+### Workouts
+- **GET /workouts**  
+  Retrieve all workouts. Returns a list of workouts or an error if none are available.
+
+- **GET /workouts/<id>**  
+  Retrieve a single workout by ID.  
+  *Stretch goal:* includes associated exercises with sets/reps/duration.
+
+- **POST /workouts**  
+  Create a new workout. Requires `date` and `duration_minutes`, with optional `notes`.
+
+- **DELETE /workouts/<id>**  
+  Delete a workout by ID.  
+  *Stretch goal:* cascade delete associated `WorkoutExercises`.
+
+---
+
+### Exercises
+- **GET /exercises**  
+  Retrieve all exercises. Returns a list of exercises or an error if none are available.
+
+- **GET /exercises/<id>**  
+  Retrieve a single exercise by ID.  
+  *Stretch goal:* includes associated workouts with sets/reps/duration.
+
+- **POST /exercises**  
+  Create a new exercise. Requires `name`, `category`, and `equipment_needed`.
+
+- **DELETE /exercises/<id>**  
+  Delete an exercise by ID.  
+  *Stretch goal:* cascade delete associated `WorkoutExercises`.
+
+---
+
+### Workout–Exercise Association
+- **POST /workouts/<workout_id>/exercises/<exercise_id>/workout_exercises**  
+  Add an exercise to a workout, including `sets`, `reps`, and `duration_seconds`.  
+  Validates that both workout and exercise exist before creating the association.
